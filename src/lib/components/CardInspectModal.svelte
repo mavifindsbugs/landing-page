@@ -1,6 +1,6 @@
 <script lang="ts">
   import { prefersReducedMotion } from 'svelte/motion';
-  import { ArrowUpRight, ChevronDown, Globe, X } from 'lucide-svelte';
+  import { ChevronDown, Globe, X } from 'lucide-svelte';
   import { RARITY_META, type CardRarity, type ProjectCard } from '../../data/projects';
   import GithubIcon from './GithubIcon.svelte';
   import HoloCard from './HoloCard.svelte';
@@ -268,7 +268,6 @@
                   >
                     <Globe size={13} strokeWidth={2} aria-hidden="true" />
                     <span>{formatUrl(project.links.live)}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 {/if}
                 {#if project.links.repo}
@@ -280,7 +279,6 @@
                   >
                     <GithubIcon size={13} />
                     <span>{formatUrl(project.links.repo)}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 {/if}
               </dd>
@@ -680,7 +678,7 @@
 
   .spec-link {
     display: inline-flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.35rem;
     width: fit-content;
     max-width: 100%;
@@ -699,7 +697,6 @@
 
   .spec-link :global(svg) {
     flex-shrink: 0;
-    margin-top: 0.22rem;
   }
 
   .spec-link:hover {

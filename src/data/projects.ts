@@ -315,7 +315,10 @@ export const REAL_PROJECTS: ProjectCard[] = [
       'Yes, you are looking at it right now.',
     details:
       'This landing page shows each project as a trading card. It is built with Svelte 5, Vite and Bun, uses hover-tilt for the tilt, container queries to scale the cards and custom CSS foil layers for the finishes.',
-    links: {}
+    links: {
+      live: 'https://me.mavz.eu',
+      repo: 'https://github.com/mavifindsbugs/landing-page'
+    }
   },
   {
     id: 'idle-space-explorer',
