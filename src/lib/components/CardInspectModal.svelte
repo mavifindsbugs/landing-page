@@ -362,7 +362,7 @@
 
   .stage-label,
   .stage-hint {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.7rem;
     color: #646a76;
   }
@@ -400,7 +400,7 @@
   }
 
   .dossier-meta {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.74rem;
     letter-spacing: 0.06em;
     color: #8b919e;
@@ -530,7 +530,7 @@
 
   .dossier-title {
     margin: 0;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.65rem, 2.8vw, 2.15rem);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -586,7 +586,7 @@
   }
 
   .finishes-title {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -610,7 +610,7 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     background: rgba(255, 255, 255, 0.03);
     color: #9ba1ae;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.72rem;
     cursor: pointer;
     transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
@@ -645,7 +645,7 @@
   }
 
   .spec-row dt {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -663,7 +663,7 @@
   }
 
   .spec-row dd.spec-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.78rem;
     color: #cbd5e1;
   }

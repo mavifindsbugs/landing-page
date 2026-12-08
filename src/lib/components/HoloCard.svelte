@@ -613,7 +613,7 @@
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(226, 232, 240, 0.64));
     border: 0.25cqi solid rgba(17, 19, 24, 0.26);
     box-shadow: 0 0.25cqi 0.5cqi rgba(0, 0, 0, 0.12);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 2.15cqi;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -623,7 +623,7 @@
 
   .card__name {
     margin: 0;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font-display);
     font-size: 4.55cqi;
     font-weight: 700;
     letter-spacing: -0.025em;
@@ -649,7 +649,7 @@
   }
 
   .card__hp-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 2cqi;
     font-weight: 700;
     color: var(--card-accent-ink);
@@ -657,7 +657,7 @@
   }
 
   .card__hp-value {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font-display);
     font-size: 4.8cqi;
     font-weight: 700;
     line-height: 1;
@@ -691,7 +691,7 @@
     border-radius: 0.9cqi;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(226, 232, 240, 0.46));
     border: 0.22cqi solid rgba(17, 19, 24, 0.2);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 2cqi;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -719,14 +719,14 @@
     border-radius: 0.75cqi;
     background: #14171f;
     color: #f8fafc;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 2.05cqi;
     font-weight: 700;
     letter-spacing: 0.05em;
   }
 
   .card__ability-name {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font-display);
     font-size: 3.4cqi;
     font-weight: 700;
     color: #111318;
@@ -761,7 +761,7 @@
   }
 
   .card__move-name {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font-display);
     font-size: 3.75cqi;
     font-weight: 700;
     color: #111318;
@@ -770,7 +770,7 @@
 
   .card__move-power {
     margin-left: auto;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 3.5cqi;
     font-weight: 700;
     color: #111318;
@@ -808,7 +808,7 @@
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.34);
     border: 0.22cqi solid rgba(17, 19, 24, 0.18);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 1.95cqi;
     line-height: 1.15;
     font-weight: 700;
@@ -829,7 +829,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1.5cqi;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 1.95cqi;
     line-height: 1.15;
     font-weight: 600;

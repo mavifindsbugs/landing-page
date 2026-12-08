@@ -138,7 +138,7 @@
     grid-area: name;
     margin: 0;
     align-self: end;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font-display);
     font-size: clamp(1.35rem, 2.5vw, 1.85rem);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -271,13 +271,13 @@
   }
 
   .slot-index {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--muted);
   }
 
   .slot-name {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font-display);
     font-size: 0.94rem;
     font-weight: 600;
     color: var(--fg);

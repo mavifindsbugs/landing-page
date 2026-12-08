@@ -126,7 +126,7 @@
               y="68"
               text-anchor="middle"
               fill={card.active ? '#f8fafc' : '#93c5fd'}
-              font-family="Space Grotesk, system-ui, sans-serif"
+              style="font-family: var(--font-display)"
               font-size="36"
               font-weight="700"
             >
@@ -198,23 +198,23 @@
         <g transform="translate(0 -31)">
           <circle cx="271" cy="184" r="136" stroke={palette[2]} stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="5 6" />
           <rect x="155" y="76" width="232" height="218" rx="34" fill="rgba(11, 18, 30, 0.94)" stroke="rgba(255, 255, 255, 0.2)" stroke-width="2" />
-          <text x="184" y="114" fill="#94a3b8" font-family="Space Grotesk, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="0.06em">HOME</text>
+          <text x="184" y="114" fill="#94a3b8" style="font-family: var(--font-display)" font-size="18" font-weight="700" letter-spacing="0.06em">HOME</text>
           <circle cx="354" cy="108" r="5" fill="#4ade80" />
 
           <rect x="180" y="132" width="182" height="38" rx="10" fill="rgba(255, 255, 255, 0.06)" />
           <circle cx="202" cy="151" r="7" fill="#fb923c" />
           <rect x="220" y="146" width="66" height="8" rx="4" fill="rgba(255, 255, 255, 0.35)" />
-          <text x="346" y="157" text-anchor="end" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">21.4°</text>
+          <text x="346" y="157" text-anchor="end" fill="#f8fafc" style="font-family: var(--font-mono)" font-size="16" font-weight="700">21.4°</text>
 
           <rect x="180" y="180" width="182" height="38" rx="10" fill="rgba(255, 255, 255, 0.06)" />
           <circle cx="202" cy="199" r="7" fill="#38bdf8" />
           <rect x="220" y="194" width="54" height="8" rx="4" fill="rgba(255, 255, 255, 0.35)" />
-          <text x="346" y="205" text-anchor="end" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">48%</text>
+          <text x="346" y="205" text-anchor="end" fill="#f8fafc" style="font-family: var(--font-mono)" font-size="16" font-weight="700">48%</text>
 
           <rect x="180" y="228" width="182" height="38" rx="10" fill="rgba(251, 191, 36, 0.14)" stroke="rgba(251, 191, 36, 0.3)" stroke-width="1" />
           <circle cx="202" cy="247" r="7" fill={palette[2]} />
           <rect x="220" y="242" width="60" height="8" rx="4" fill="rgba(255, 255, 255, 0.48)" />
-          <text x="346" y="253" text-anchor="end" fill="#fef08a" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">3 on</text>
+          <text x="346" y="253" text-anchor="end" fill="#fef08a" style="font-family: var(--font-mono)" font-size="16" font-weight="700">3 on</text>
         </g>
       {:else if motif === 'planet'}
         {#each [[72,88,2],[146,56,1.5],[422,74,2.2],[474,154,1.6],[94,268,1.8],[448,266,2],[168,382,1.5],[382,412,1.8],[118,520,1.4]] as [sx, sy, sr]}
@@ -254,7 +254,7 @@
           text-anchor="middle"
           fill="#e2e8f0"
           fill-opacity="0.88"
-          font-family="Space Grotesk, system-ui, sans-serif"
+          style="font-family: var(--font-display)"
           font-size="112"
           font-weight="700"
         >
