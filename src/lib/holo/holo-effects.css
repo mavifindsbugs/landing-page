@@ -1,0 +1,548 @@
+/* Inherited by .hover-tilt to clip glare and shadow */
+.holo-tilt-frame {
+  border-radius: 4.55% / 3.5%;
+  display: block;
+  width: 100%;
+}
+
+/* Touch: native scroll + scroll-driven foil on grid, drag-tilt in modal */
+@media (hover: none) and (pointer: coarse) {
+  .holo-tilt-frame.is-grid-card {
+    touch-action: auto;
+  }
+
+  .holo-tilt-frame.is-grid-card .hover-tilt {
+    transform: rotateX(var(--scroll-rx, 0deg)) rotateY(var(--scroll-ry, 0deg)) translateZ(0);
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .holo-tilt-frame.is-grid-card .hover-tilt::before {
+    display: none;
+  }
+
+  .holo-tilt-frame.is-grid-card .holo-card {
+    --holo-dx: calc(var(--scroll-x, 0.5) - 0.5);
+    --holo-dy: calc(var(--scroll-y, 0.5) - 0.5);
+    --holo-gx: calc(var(--scroll-x, 0.5) * 100%);
+    --holo-gy: calc(var(--scroll-y, 0.5) * 100%);
+    --holo-active: var(--scroll-op, 0);
+    box-shadow:
+      inset 0 0 0 0.25cqi rgba(255, 255, 255, 0.14),
+      0 8px 18px rgba(0, 0, 0, 0.42);
+  }
+
+  .holo-tilt-frame.is-grid-card :is(.art__shine, .art__foil, .body__shine, .card__shine, .card__foil) {
+    transition: none;
+  }
+
+  .holo-tilt-frame.is-grid-card :is(.art__foil, .card__foil) {
+    background-position: 50% 50%, 50% 50%;
+  }
+
+  .holo-tilt-frame.is-grid-card .holo-card[data-rarity='reverse'] .body__shine {
+    background-position:
+      calc(50% + var(--holo-dx) * 85%) calc(50% + var(--holo-dy) * 85%),
+      50% 50%,
+      calc(50% - var(--holo-dx) * 35%) calc(50% - var(--holo-dy) * 35%);
+  }
+
+  .holo-tilt-frame.is-inspect-card {
+    touch-action: none;
+  }
+}
+
+/* Flat avoids iOS WebKit preserve-3d blend and z-index bugs */
+.holo-tilt-frame .hover-tilt {
+  transform-style: flat;
+  --hover-tilt-custom-gradient: radial-gradient(
+    farthest-corner circle at var(--gradient-x, 50%) var(--gradient-y, 50%),
+    hsla(var(--hover-tilt-glare-hue, 215), 42%, 95%, calc(var(--hover-tilt-glare-intensity, 0.6) * 0.58)) 6%,
+    hsla(var(--hover-tilt-glare-hue, 215), 32%, 86%, calc(var(--hover-tilt-glare-intensity, 0.6) * 0.34)) 30%,
+    hsla(var(--hover-tilt-glare-hue, 215), 25%, 10%, calc(var(--hover-tilt-glare-intensity, 0.6) * 0.16)) 88%
+  );
+}
+
+.holo-tilt-frame .hover-tilt::before {
+  z-index: 10;
+}
+
+.holo-tilt-frame .hover-tilt-glare-mask::before {
+  -webkit-mask-image: var(--hover-tilt-glare-mask, none);
+  mask-image: var(--hover-tilt-glare-mask, none);
+  -webkit-mask-size: var(--holo-glare-mask-size, 48px 48px);
+  mask-size: var(--holo-glare-mask-size, 48px 48px);
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  mask-mode: alpha;
+}
+
+/* Avoid permanent GPU layers on idle grid cards */
+.holo-tilt-frame:not([data-is-active='true']):not(.is-touch-active) .hover-tilt,
+.holo-tilt-frame:not([data-is-active='true']):not(.is-touch-active) .hover-tilt::before {
+  will-change: auto;
+}
+
+.holo-tilt-frame[data-is-active='true'] :is(.art__shine, .art__foil, .body__shine, .card__shine, .card__foil),
+.holo-tilt-frame.is-touch-active :is(.art__shine, .art__foil, .body__shine, .card__shine, .card__foil) {
+  will-change: background-position, opacity;
+}
+
+.holo-card {
+  --holo-dx: calc(var(--hover-tilt-x, 0.5) - 0.5);
+  --holo-dy: calc(var(--hover-tilt-y, 0.5) - 0.5);
+  --holo-gx: var(--gradient-x, 50%);
+  --holo-gy: var(--gradient-y, 50%);
+  --holo-active: var(--hover-tilt-opacity, 0);
+  --holo-angle: calc(118deg + var(--holo-dx) * 36deg);
+
+  --sunpillar-1: hsl(2, 92%, 68%);
+  --sunpillar-2: hsl(50, 95%, 64%);
+  --sunpillar-3: hsl(118, 78%, 62%);
+  --sunpillar-4: hsl(186, 92%, 66%);
+  --sunpillar-5: hsl(228, 92%, 70%);
+  --sunpillar-6: hsl(292, 86%, 68%);
+}
+
+.art__shine,
+.art__foil,
+.body__shine,
+.card__shine,
+.card__foil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.art__shine {
+  z-index: 3;
+}
+
+.art__foil {
+  z-index: 4;
+  opacity: 0;
+}
+
+.body__shine {
+  z-index: 1;
+}
+
+.card__shine,
+.card__foil {
+  -webkit-mask-image: url('/masks/etched-lines-mask.svg');
+  mask-image: url('/masks/etched-lines-mask.svg');
+  mask-mode: alpha;
+  -webkit-mask-size: 48px 48px;
+  mask-size: 48px 48px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+.card__shine {
+  z-index: 4;
+}
+
+.card__foil {
+  z-index: 5;
+  opacity: 0;
+}
+
+.holo-card[data-rarity='basic'] {
+  box-shadow:
+    inset 0 0 0 0.25cqi rgba(255, 255, 255, 0.35),
+    0 12px 26px rgba(0, 0, 0, 0.45);
+}
+
+.holo-card[data-rarity='holo'] .art__shine {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      var(--sunpillar-1) 0%,
+      var(--sunpillar-2) 6%,
+      var(--sunpillar-3) 12%,
+      var(--sunpillar-4) 18%,
+      var(--sunpillar-5) 24%,
+      var(--sunpillar-6) 30%,
+      var(--sunpillar-1) 36%
+    ),
+    repeating-linear-gradient(
+      133deg,
+      #0f141e 0%,
+      #8e9fb8 5%,
+      #0f141e 10%,
+      #6a7b94 15%,
+      #0f141e 20%
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--holo-gx) var(--holo-gy),
+      hsla(0, 0%, 100%, 0.72) 8%,
+      hsla(0, 0%, 60%, 0.25) 38%,
+      hsla(0, 0%, 0%, 0.88) 86%
+    );
+
+  background-size: 220% 520%, 240% 240%, 170% 170%;
+  background-position:
+    0% calc(50% + var(--holo-dy) * 140%),
+    calc(50% + var(--holo-dx) * 90%) calc(50% + var(--holo-dy) * 90%),
+    calc(50% - var(--holo-dx) * 35%) calc(50% - var(--holo-dy) * 35%);
+  background-blend-mode: overlay, multiply;
+
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.76) contrast(1.48) saturate(0.95);
+  opacity: calc(0.16 + var(--holo-active) * 0.72);
+}
+
+.holo-card[data-rarity='holo'] .art__foil {
+  background-image: url('/masks/prism-grain.svg');
+  background-size: 32px 32px;
+  background-position: calc(50% - var(--holo-dx) * 18px) calc(50% - var(--holo-dy) * 18px);
+  mix-blend-mode: overlay;
+  opacity: calc(0.1 + var(--holo-active) * 0.44);
+}
+
+.holo-card[data-rarity='reverse'] .body__shine {
+  background-image:
+    linear-gradient(
+      var(--holo-angle),
+      hsla(210, 45%, 65%, 0.12) 0%,
+      hsla(195, 75%, 72%, 0.6) 24%,
+      hsla(275, 72%, 75%, 0.65) 42%,
+      hsla(48, 82%, 74%, 0.6) 60%,
+      hsla(162, 68%, 68%, 0.52) 78%,
+      hsla(210, 45%, 65%, 0.12) 100%
+    ),
+    url('/masks/prism-grain.svg'),
+    radial-gradient(
+      farthest-corner circle at var(--holo-gx) var(--holo-gy),
+      hsla(0, 0%, 100%, 0.78) 6%,
+      hsla(0, 0%, 85%, 0.2) 40%,
+      hsla(0, 0%, 0%, 0.74) 88%
+    );
+
+  background-size: 260% 260%, 38px 38px, 180% 180%;
+  background-position:
+    calc(50% + var(--holo-dx) * 85%) calc(50% + var(--holo-dy) * 85%),
+    calc(50% - var(--holo-dx) * 20px) calc(50% - var(--holo-dy) * 20px),
+    calc(50% - var(--holo-dx) * 35%) calc(50% - var(--holo-dy) * 35%);
+  background-blend-mode: overlay, multiply;
+
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.68) contrast(1.45) saturate(0.75);
+  opacity: calc(0.08 + var(--holo-active) * 0.56);
+}
+
+.holo-card[data-rarity='cosmos'] .art__shine {
+  background-image:
+    repeating-linear-gradient(
+      126deg,
+      var(--sunpillar-4) 0%,
+      var(--sunpillar-5) 12%,
+      var(--sunpillar-6) 24%,
+      var(--sunpillar-2) 36%,
+      var(--sunpillar-4) 48%
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--holo-gx) var(--holo-gy),
+      hsla(0, 0%, 100%, 0.75) 10%,
+      hsla(260, 35%, 55%, 0.28) 42%,
+      hsla(0, 0%, 0%, 0.88) 88%
+    );
+  background-size: 260% 260%, 180% 180%;
+  background-position:
+    calc(50% + var(--holo-dx) * 85%) calc(50% + var(--holo-dy) * 85%),
+    calc(50% - var(--holo-dx) * 40%) calc(50% - var(--holo-dy) * 40%);
+  background-blend-mode: multiply;
+
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.66) contrast(1.7) saturate(0.9);
+  opacity: calc(0.12 + var(--holo-active) * 0.68);
+}
+
+.holo-card[data-rarity='cosmos'] .art__foil {
+  background-image:
+    url('/masks/cosmos-stars.svg'),
+    url('/masks/cosmos-stars.svg');
+  background-size: 135px 135px, 195px 195px;
+  background-position:
+    calc(50% + var(--holo-dx) * 42px) calc(50% + var(--holo-dy) * 42px),
+    calc(20% - var(--holo-dx) * 24px) calc(30% - var(--holo-dy) * 24px);
+  background-repeat: repeat;
+
+  mix-blend-mode: screen;
+  opacity: calc(0.16 + var(--holo-active) * 0.76);
+}
+
+.holo-card[data-rarity='radiant'] .art__shine {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.36) 2px,
+      transparent 4px,
+      transparent 11px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.36) 2px,
+      transparent 4px,
+      transparent 11px
+    ),
+    repeating-linear-gradient(
+      124deg,
+      var(--sunpillar-3) 0%,
+      var(--sunpillar-4) 14%,
+      var(--sunpillar-5) 28%,
+      var(--sunpillar-2) 42%,
+      var(--sunpillar-3) 56%
+    );
+  background-size: 100% 100%, 100% 100%, 280% 280%;
+  background-position:
+    center,
+    center,
+    calc(50% + var(--holo-dx) * 95%) calc(50% + var(--holo-dy) * 95%);
+  background-blend-mode: screen, overlay;
+
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.72) contrast(1.65) saturate(0.92);
+  opacity: calc(0.16 + var(--holo-active) * 0.74);
+}
+
+.holo-card[data-rarity='radiant'] .card__shine {
+  -webkit-mask-image: url('/masks/radiant-grid.svg');
+  mask-image: url('/masks/radiant-grid.svg');
+  mask-mode: alpha;
+  -webkit-mask-size: 28px 28px;
+  mask-size: 28px 28px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+
+  background-image:
+    repeating-linear-gradient(
+      52deg,
+      hsl(165, 85%, 72%) 0%,
+      hsl(200, 90%, 74%) 16%,
+      hsl(265, 85%, 76%) 32%,
+      hsl(48, 92%, 74%) 48%,
+      hsl(165, 85%, 72%) 64%
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--holo-gx) var(--holo-gy),
+      hsla(0, 0%, 100%, 0.85) 8%,
+      hsla(0, 0%, 70%, 0.25) 42%,
+      hsla(0, 0%, 0%, 0.85) 88%
+    );
+  background-size: 260% 260%, 180% 180%;
+  background-position:
+    calc(50% - var(--holo-dx) * 85%) calc(50% - var(--holo-dy) * 85%),
+    calc(50% + var(--holo-dx) * 40%) calc(50% + var(--holo-dy) * 40%);
+  background-blend-mode: multiply;
+
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.76) contrast(1.48) saturate(0.82);
+  opacity: calc(0.1 + var(--holo-active) * 0.54);
+}
+
+.holo-card[data-rarity='fullart'] .card__shine {
+  background-image:
+    repeating-linear-gradient(
+      118deg,
+      hsl(35, 78%, 74%) 0%,
+      hsl(182, 75%, 72%) 12%,
+      hsl(225, 78%, 76%) 24%,
+      hsl(292, 72%, 76%) 36%,
+      hsl(35, 78%, 74%) 48%
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--holo-gx) var(--holo-gy),
+      hsla(0, 0%, 100%, 0.8) 8%,
+      hsla(0, 0%, 80%, 0.25) 36%,
+      hsla(0, 0%, 0%, 0.82) 86%
+    );
+
+  background-size: 320% 320%, 190% 190%;
+  background-position:
+    calc(50% + var(--holo-dx) * 90%) calc(50% + var(--holo-dy) * 90%),
+    calc(50% - var(--holo-dx) * 40%) calc(50% - var(--holo-dy) * 40%);
+  background-blend-mode: multiply;
+
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.72) contrast(1.45) saturate(0.76);
+  opacity: calc(0.1 + var(--holo-active) * 0.56);
+}
+
+.holo-card[data-rarity='fullart'] .card__foil {
+  background-image: linear-gradient(
+    var(--holo-angle),
+    transparent 18%,
+    hsla(0, 0%, 100%, 0.36) 47%,
+    hsla(210, 100%, 92%, 0.55) 50%,
+    hsla(0, 0%, 100%, 0.32) 53%,
+    transparent 82%
+  );
+  background-size: 240% 240%;
+  background-position: calc(50% + var(--holo-dx) * 100%) calc(50% + var(--holo-dy) * 100%);
+  mix-blend-mode: overlay;
+  opacity: calc(0.08 + var(--holo-active) * 0.45);
+}
+
+.holo-card[data-rarity='vmax'] .card__shine {
+  background-image:
+    repeating-linear-gradient(
+      118deg,
+      var(--sunpillar-1) 0%,
+      var(--sunpillar-2) 9%,
+      var(--sunpillar-4) 18%,
+      var(--sunpillar-5) 27%,
+      var(--sunpillar-6) 36%,
+      var(--sunpillar-1) 45%
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--holo-gx) var(--holo-gy),
+      hsla(0, 0%, 100%, 0.85) 8%,
+      hsla(320, 60%, 75%, 0.34) 38%,
+      hsla(0, 0%, 0%, 0.82) 88%
+    );
+
+  background-size: 300% 300%, 185% 185%;
+  background-position:
+    calc(50% + var(--holo-dx) * 105%) calc(50% + var(--holo-dy) * 105%),
+    calc(50% - var(--holo-dx) * 38%) calc(50% - var(--holo-dy) * 38%);
+  background-blend-mode: multiply;
+
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.76) contrast(1.38) saturate(0.95);
+  opacity: calc(0.14 + var(--holo-active) * 0.64);
+}
+
+.holo-card[data-rarity='vmax'] .card__foil {
+  -webkit-mask-image: none;
+  mask-image: none;
+  background-image:
+    url('/masks/cosmos-stars.svg'),
+    linear-gradient(
+      var(--holo-angle),
+      transparent 16%,
+      hsla(0, 0%, 100%, 0.45) 48%,
+      hsla(330, 100%, 92%, 0.6) 50%,
+      hsla(0, 0%, 100%, 0.4) 52%,
+      transparent 84%
+    );
+  background-size: 160px 160px, 240% 240%;
+  background-position:
+    calc(50% + var(--holo-dx) * 36px) calc(50% + var(--holo-dy) * 36px),
+    calc(50% - var(--holo-dx) * 110%) calc(50% - var(--holo-dy) * 110%);
+  mix-blend-mode: screen;
+  opacity: calc(0.1 + var(--holo-active) * 0.5);
+}
+
+.holo-card[data-rarity='rainbow'] .card__shine {
+  background-image:
+    repeating-linear-gradient(
+      -42deg,
+      hsl(350, 82%, 78%) 0%,
+      hsl(42, 85%, 76%) 8%,
+      hsl(110, 72%, 74%) 16%,
+      hsl(182, 82%, 76%) 24%,
+      hsl(228, 84%, 78%) 32%,
+      hsl(292, 80%, 78%) 40%,
+      hsl(350, 82%, 78%) 48%
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--holo-gx) var(--holo-gy),
+      hsla(0, 0%, 100%, 0.78) 10%,
+      hsla(0, 0%, 75%, 0.28) 42%,
+      hsla(0, 0%, 0%, 0.78) 88%
+    );
+
+  background-size: 300% 300%, 180% 180%;
+  background-position:
+    calc(50% + var(--holo-dx) * 95%) calc(50% + var(--holo-dy) * 95%),
+    calc(50% - var(--holo-dx) * 40%) calc(50% - var(--holo-dy) * 40%);
+  background-blend-mode: multiply;
+
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.76) contrast(1.42) saturate(0.86);
+  opacity: calc(0.14 + var(--holo-active) * 0.58);
+}
+
+.holo-card[data-rarity='rainbow'] .card__foil {
+  background-image:
+    url('/masks/cosmos-stars.svg'),
+    linear-gradient(
+      var(--holo-angle),
+      transparent 20%,
+      hsla(0, 0%, 100%, 0.42) 49%,
+      hsla(0, 0%, 100%, 0.52) 51%,
+      transparent 80%
+    );
+  background-size: 165px 165px, 240% 240%;
+  background-position:
+    calc(50% - var(--holo-dx) * 28px) calc(50% - var(--holo-dy) * 28px),
+    calc(50% + var(--holo-dx) * 95%) calc(50% + var(--holo-dy) * 95%);
+  mix-blend-mode: overlay;
+  opacity: calc(0.08 + var(--holo-active) * 0.44);
+}
+
+.holo-card[data-rarity='gold'] .card__shine {
+  background-image:
+    repeating-linear-gradient(
+      114deg,
+      #8b5e00 0%,
+      #f2ce63 10%,
+      #fff6cc 18%,
+      #cc9518 26%,
+      #734c00 34%,
+      #ffe48a 42%,
+      #8b5e00 50%
+    ),
+    radial-gradient(
+      farthest-corner circle at var(--holo-gx) var(--holo-gy),
+      hsla(48, 100%, 92%, 0.85) 8%,
+      hsla(42, 85%, 65%, 0.35) 38%,
+      hsla(32, 70%, 14%, 0.84) 90%
+    );
+
+  background-size: 300% 300%, 190% 190%;
+  background-position:
+    calc(50% + var(--holo-dx) * 95%) calc(50% + var(--holo-dy) * 95%),
+    calc(50% - var(--holo-dx) * 40%) calc(50% - var(--holo-dy) * 40%);
+  background-blend-mode: multiply;
+
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.84) contrast(1.45) saturate(1.05);
+  opacity: calc(0.14 + var(--holo-active) * 0.58);
+}
+
+.holo-card[data-rarity='gold'] .card__foil {
+  background-image:
+    url('/masks/cosmos-stars.svg'),
+    linear-gradient(
+      var(--holo-angle),
+      transparent 18%,
+      hsla(46, 100%, 84%, 0.48) 49%,
+      hsla(46, 100%, 94%, 0.65) 51%,
+      transparent 82%
+    );
+  background-size: 160px 160px, 240% 240%;
+  background-position:
+    calc(50% + var(--holo-dx) * 26px) calc(50% + var(--holo-dy) * 26px),
+    calc(50% - var(--holo-dx) * 90%) calc(50% - var(--holo-dy) * 90%);
+  mix-blend-mode: screen;
+  filter: sepia(0.55) saturate(1.8) brightness(0.95);
+  opacity: calc(0.08 + var(--holo-active) * 0.44);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art__shine,
+  .art__foil,
+  .body__shine,
+  .card__shine,
+  .card__foil {
+    background-position: 50% 50%;
+    transition: none;
+  }
+}

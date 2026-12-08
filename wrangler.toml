@@ -1,0 +1,10 @@
+name = "landing-page"
+compatibility_date = "2025-01-01"
+
+routes = [
+  { pattern = "me.mavz.eu", custom_domain = true }
+]
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
